@@ -178,7 +178,7 @@ footer .leaf{font-size:20px}
 .menu-category-title{display:flex;align-items:center;gap:12px;margin:0 0 22px;color:var(--gold);font-size:24px;font-weight:500}
 .menu-category-title:after{content:"";height:1px;flex:1;background:linear-gradient(to left,#d8b57548,transparent)}
 .menu-category .category-grid{margin:0}
-.lemonas-card .product-viewer img,.tea-steeping-card .product-viewer img{width:74%;height:74%;object-fit:contain;object-position:center}
+.lemonas-card .product-viewer img,.tea-steeping-card .product-viewer img,.saffron-milk-card .product-viewer img{width:74%;height:74%;object-fit:contain;object-position:center}
 .chocolate-babka-card .product-viewer img{width:56%;height:56%;object-fit:contain;object-position:center}
 @media(max-width:650px){.menu-category-nav{gap:7px;margin-bottom:30px}.menu-category-nav a{padding:7px 11px;font-size:9px}.menu-categories{gap:40px}.menu-category-title{font-size:21px;margin-bottom:16px}}
 .item-prices{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;direction:rtl}
