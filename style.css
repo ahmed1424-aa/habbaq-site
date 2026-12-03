@@ -197,3 +197,8 @@ footer .leaf{font-size:20px}
 .product-zoom-close{position:absolute;top:16px;left:16px;z-index:1;display:grid;place-items:center;width:44px;height:44px;border:1px solid #ffffff54;border-radius:50%;background:#100c10;color:var(--ink);font-size:28px;line-height:1;cursor:pointer}
 .product-zoom-close:hover{background:var(--gold);color:#211618}
 @media(max-width:650px){.product-zoom{padding:56px 10px 16px}.product-zoom img{max-width:96vw;max-height:calc(100dvh - 84px)}.product-zoom-close{top:10px;left:10px}}
+
+/* Keep the category shortcuts visible while browsing the menu. */
+.menu-category-nav{position:sticky;top:12px;z-index:20;isolation:isolate;padding:10px;background:rgba(18,13,18,.94);border:1px solid #ffffff1d;border-radius:18px;box-shadow:0 12px 28px #0006;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.menu-category-nav a{position:relative}
+@media(max-width:650px){.menu-category-nav{top:8px;padding:8px;gap:7px}}
