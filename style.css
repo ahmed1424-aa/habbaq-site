@@ -97,17 +97,10 @@ footer .leaf{font-size:20px}
 .item-details>div{flex:1}
 .item-mark{flex:0 0 auto;margin-top:20px}
 @media(max-width:650px){.menu-card figure{height:300px;min-height:0}.menu-card figure img{height:100%;max-height:none}.item-details{min-height:0;padding-top:16px}}
-/* Interactive 360 product view */
-.product-viewer{position:relative;touch-action:pan-y;user-select:none;cursor:grab}
-.product-viewer.dragging{cursor:grabbing}
-.product-viewer img{transform:perspective(1100px) rotateY(var(--product-angle,0deg));transform-style:preserve-3d;backface-visibility:visible;transition:transform .08s linear;will-change:transform}
-.menu-card:hover .product-viewer img{transform:perspective(1100px) rotateY(var(--product-angle,0deg)) scale(1.035)}
-.product-viewer.dragging img{transition:none}
-.spin-trigger{position:absolute;z-index:2;top:14px;left:14px;width:43px;height:43px;border:1px solid #ffffff70;border-radius:50%;background:#100c10c9;color:var(--gold);font:9px 'DM Mono',monospace;cursor:pointer;transition:background .2s,color .2s,transform .2s}
-.spin-trigger:hover{background:var(--gold);color:#211618;transform:rotate(-20deg)}
-.drag-hint{position:absolute;z-index:1;bottom:12px;right:50%;transform:translateX(50%);padding:7px 12px;border-radius:20px;background:#100c10b8;color:#f1e9df;font-size:8px;white-space:nowrap;pointer-events:none;opacity:.8}
-.product-viewer.spinning img{animation:product-360 1.8s cubic-bezier(.37,0,.63,1) both}
-@keyframes product-360{from{transform:perspective(1100px) rotateY(var(--product-angle,0deg))}to{transform:perspective(1100px) rotateY(calc(var(--product-angle,0deg) + 360deg))}}
+/* Product photos open in a clear, accessible enlarged preview. */
+.product-viewer{position:relative;user-select:none}
+.product-viewer img{cursor:zoom-in;transform:none;transition:transform .22s ease}
+.menu-card:hover .product-viewer img{transform:scale(1.025)}
 /* Three featured menu items: tea, karak, and focaccia. */
 .menu-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .item-details h3{font-size:18px}
@@ -195,3 +188,12 @@ footer .leaf{font-size:20px}
 /* Match the visible cup height to the tea steeping cup on the cropped transparent image. */
 .coffee-of-the-day-card .product-viewer img{width:39%;height:54%;object-fit:contain;object-position:center}
 @media(max-width:650px){.coffee-of-the-day-card .product-viewer img{width:44%;height:56%}}
+
+/* Enlarged product image dialog */
+.product-zoom{position:fixed;inset:0;max-width:none;max-height:none;width:100vw;height:100dvh;margin:0;padding:52px 20px 24px;border:0;background:rgba(10,7,10,.96);color:var(--ink);place-items:center}
+.product-zoom[open]{display:grid}
+.product-zoom::backdrop{background:rgba(0,0,0,.84);backdrop-filter:blur(5px)}
+.product-zoom img{display:block;width:auto;height:auto;max-width:92vw;max-height:calc(100dvh - 76px);object-fit:contain;cursor:default;transform:none!important;box-shadow:0 24px 80px #0008}
+.product-zoom-close{position:absolute;top:16px;left:16px;z-index:1;display:grid;place-items:center;width:44px;height:44px;border:1px solid #ffffff54;border-radius:50%;background:#100c10;color:var(--ink);font-size:28px;line-height:1;cursor:pointer}
+.product-zoom-close:hover{background:var(--gold);color:#211618}
+@media(max-width:650px){.product-zoom{padding:56px 10px 16px}.product-zoom img{max-width:96vw;max-height:calc(100dvh - 84px)}.product-zoom-close{top:10px;left:10px}}

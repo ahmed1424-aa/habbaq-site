@@ -122,33 +122,35 @@ menuPrices.forEach(([selector, options]) => {
   details.append(prices);
 });
 
-document.querySelectorAll('[data-product-viewer]').forEach((viewer) => {
-  const image = viewer.querySelector('img');
-  let startX = 0;
-  let startAngle = 0;
 
-  image.addEventListener('pointerdown', (event) => {
-    if (event.button !== 0) return;
-    startX = event.clientX;
-    startAngle = Number(viewer.dataset.angle || 0);
-    image.setPointerCapture(event.pointerId);
-    viewer.classList.add('dragging');
-  });
+const productZoom = document.createElement('dialog');
+productZoom.className = 'product-zoom';
+productZoom.setAttribute('aria-label', 'صورة المنتج مكبّرة');
+productZoom.innerHTML = '<button class="product-zoom-close" type="button" aria-label="إغلاق الصورة">×</button><img alt="">';
+document.body.append(productZoom);
 
-  image.addEventListener('pointermove', (event) => {
-    if (!viewer.classList.contains('dragging')) return;
-    const angle = startAngle + (event.clientX - startX) * 0.8;
-    viewer.dataset.angle = String(angle);
-    viewer.style.setProperty('--product-angle', `${angle}deg`);
-  });
+const productZoomImage = productZoom.querySelector('img');
+productZoom.querySelector('.product-zoom-close').addEventListener('click', () => productZoom.close());
+productZoom.addEventListener('click', (event) => {
+  if (event.target === productZoom) productZoom.close();
+});
 
-  const release = () => viewer.classList.remove('dragging');
-  image.addEventListener('pointerup', release);
-  image.addEventListener('pointercancel', release);
+document.querySelectorAll('[data-product-viewer] img').forEach((image) => {
+  image.tabIndex = 0;
+  image.setAttribute('role', 'button');
+  image.setAttribute('aria-haspopup', 'dialog');
+  image.setAttribute('aria-label', `تكبير صورة ${image.alt}`);
 
-  viewer.querySelector('.spin-trigger').addEventListener('click', () => {
-    if (viewer.classList.contains('spinning')) return;
-    viewer.classList.add('spinning');
-    image.addEventListener('animationend', () => viewer.classList.remove('spinning'), { once: true });
+  const openZoom = () => {
+    productZoomImage.src = image.currentSrc || image.src;
+    productZoomImage.alt = image.alt;
+    productZoom.showModal();
+  };
+  image.addEventListener('click', openZoom);
+  image.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      openZoom();
+    }
   });
 });
