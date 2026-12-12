@@ -18,7 +18,7 @@ const originalMenuGrid = document.querySelector('.menu-grid');
 if (originalMenuGrid) {
   const categories = [
     { id: 'napoli', title: 'النابولي', cards: ['.musakhan-card', '.fitateen-card', '.sparilla-card', '.napoli-card'] },
-    { id: 'sweets', title: 'الحلى', cards: ['.basbousa-cheese-card', '.maamoul-card'] },
+    { id: 'sweets', title: 'الحلى', cards: ['.basbousa-cheese-card', '.maamoul-card', '.areeka-card'] },
     { id: 'babka', title: 'البابكا', cards: ['.zaatar-babka-card', '.chocolate-babka-card'] },
     { id: 'tea', title: 'الشاي', cards: ['.tea-pot-set-card', '.tea-card', '.tea-steeping-card'] },
     { id: 'winter-drinks', title: 'مشروبات شتوية', cards: ['.karak-card', '.lemonas-card', '.saffron-milk-card'] },
@@ -97,6 +97,7 @@ const menuPrices = [
   ['.smoked-nuts-card', [['السعر', '8 ر.س']]],
   ['.japanese-nuts-card', [['السعر', '6 ر.س']]],
   ['.maamoul-card', [['6 حبات', '9 ر.س'], ['بوكس 18 حبة', '25 ر.س']]],
+  ['.areeka-card', [['3 حبات', '14 ر.س']]],
   ['.saudi-coffee-card', [['السعر', '7 ر.س']]],
   ['.coffee-of-the-day-card', [['بارد', '8 ر.س'], ['حار', '8 ر.س']]],
   ['.food-card', [['السعر', '16 ر.س']]],
