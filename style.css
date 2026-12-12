@@ -202,3 +202,6 @@ footer .leaf{font-size:20px}
 .menu-category-nav{position:sticky;top:12px;z-index:20;isolation:isolate;padding:10px;background:rgba(18,13,18,.94);border:1px solid #ffffff1d;border-radius:18px;box-shadow:0 12px 28px #0006;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .menu-category-nav a{position:relative}
 @media(max-width:650px){.menu-category-nav{top:8px;padding:8px;gap:7px}}
+
+/* Match the areeka plate's visible scale to the sparilla plate. */
+.areeka-card .product-viewer img{width:68%;height:68%;object-fit:contain;object-position:center;transform-origin:center center}
